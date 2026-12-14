@@ -2,11 +2,25 @@
   "name": "spread-desk",
   "displayName": "Spread Desk: Credit Spread Manager",
   "description": "Options-income quant workflow for vertical credit spreads (bull put, bear call, iron condor): entry verdicts, position management, stop rules and loss-minimising rolls, using Interactive Brokers and TradingView data.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "Aditya Trivedi",
     "url": "https://github.com/Trivedi-classic"
   },
   "license": "MIT",
-  "keywords": ["options", "credit-spread", "bull-put", "bear-call", "iron-condor", "spx", "interactive-brokers", "tradingview"]
+  "keywords": [
+    "options",
+    "credit-spread",
+    "bull-put",
+    "bear-call",
+    "iron-condor",
+    "spx",
+    "interactive-brokers",
+    "tradingview"
+  ],
+  "homepage": "https://github.com/Trivedi-classic/spread-desk",
+  "repository": "https://github.com/Trivedi-classic/spread-desk",
+  "supportUrl": "https://github.com/Trivedi-classic/spread-desk/issues",
+  "documentationUrl": "https://github.com/Trivedi-classic/spread-desk#readme",
+  "privacyPolicyUrl": "https://github.com/Trivedi-classic/spread-desk/blob/main/PRIVACY.md"
 }
