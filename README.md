@@ -14,11 +14,11 @@ Spread Desk turns Claude into an options-income quant for vertical credit spread
 ## Requirements
 
 - **Interactive Brokers connector** (option chains, price history, your positions) and **TradingView connector** (spot, VIX, realized vol, news, economic calendar), both from the Claude directory. Without them the skill falls back to web search and labels every price as delayed or modelled.
-- **Python 3 with numpy and scipy** to run the bundled pricing script.
+- A code-execution environment (Python with numpy and scipy), where Claude runs the pricing calculation it writes from the bundled method spec.
 
 ## What it runs, reads and sends
 
-- `skills/credit-spread-manager/scripts/spread_quant.py` runs locally in Claude's workspace. It reads a JSON file of option prints that Claude builds, computes Black-Scholes implied vols, a skew fit, Monte Carlo expected values and a roll grid, and prints the results. It makes no network calls and writes no files.
+- The plugin contains instructions only: `SKILL.md` and `references/pricing-method.md`, a written spec of the pricing math (Black-Scholes implied vols, a linear skew fit, Monte Carlo expected value with a fixed seed, and the roll-grid ranking). Claude writes and runs that calculation in its own workspace; it makes no network calls.
 - Market and account data come only through the Interactive Brokers and TradingView connectors you have connected, or through Claude's own web search. The plugin sends no data anywhere else.
 - The skill is read-only toward your brokerage account by default. Only if you explicitly ask does it create an IBKR *order instruction* for you to review and approve yourself in IBKR.
 - No hooks, no MCP servers, no package installs.

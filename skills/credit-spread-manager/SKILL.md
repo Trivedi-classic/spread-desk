@@ -51,19 +51,19 @@ delayed or modelled. Never present web-scraped option prices as live marks.
   - Only when the user explicitly asks, create **order instructions** (`create_order_instruction`, REVIEW_AND_APPROVE flow, `get_combo_identifier` for spreads). Verify them with `get_order_instructions` and give the user the review link.
   - If a 4-leg roll combo fails, create two 2-leg instructions: close first, then open.
 
-## 2. Pricing (always use the bundled script)
-`scripts/spread_quant.py` turns prints into IVs, fits the skew for each expiry and side, and reports:
+## 2. Pricing (follow references/pricing-method.md)
+Read `references/pricing-method.md` before the first calculation of a run and implement it exactly:
+the same formulas, fixed Monte Carlo seed and ranking rule make one run comparable with the next.
+It turns prints into IVs, fits the skew for each expiry and side, and reports:
 - credit with a ±1 vol-pt range, short Δ, % of width, cushion, breakeven, P(max loss), theta/day;
-- EV for 2 lots in each realized-vol scenario;
-- a stop ladder for the position;
+- EV for the user's lot size in each realized-vol scenario;
+- a stop ladder for an open position;
 - a ranked roll grid.
 
-Build a JSON input (the schema is in the script docstring) and run:
-`python3 scripts/spread_quant.py input.json`
-- RV scenarios: always include 18%, 25% and the current RV10 (and RV20 if different). Set `rank_rv` to the current RV10 so the roll grid is ranked on it, and `lots` to the user's default.
-- The script needs Python 3 with numpy and scipy.
+- RV scenarios: always include 18%, 25% and the current RV10 (and RV20 if different); rank on the current RV10.
 - Use the IBKR leg marks as prints for the open position's strikes.
 - At least one print is needed for each expiry and side that you price. Add 2–3 strikes on each side of the target to fit the skew.
+- Record the inputs (spot, r, q, RVs, prints used) in the run log so the numbers can be reproduced.
 
 ## 3. Entry verdict (mode `entry`)
 1. Price both sides: the in-band bear call and bull put, plus any saved candidate instructions (fillable at the limit? suggest an adjusted limit).
@@ -113,7 +113,7 @@ Goal: **minimise the expected total trade loss**, not the size of the debit. Ste
    - Realized = −(close − entry credit) × 100 × lots.
    - Show the ±0.05 sensitivity (≈ $10 per 2 SPX lots).
 2. **Price HOLD** as the baseline: E[total] and P(max loss) at each RV.
-3. **Build the roll grid** with the script's `roll_grid`:
+3. **Build the roll grid** (pricing-method section 8):
    - Same side, same width and lots.
    - Shorts stepping down (puts) or up (calls) from ~0.25Δ to ~0.10Δ.
    - Expiries: the current one, plus 1–2 later.
