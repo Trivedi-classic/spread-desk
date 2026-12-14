@@ -1,0 +1,11 @@
+{
+  "name": "spread-desk",
+  "owner": { "name": "Aditya Trivedi", "url": "https://github.com/Trivedi-classic" },
+  "plugins": [
+    {
+      "name": "spread-desk",
+      "source": "./",
+      "description": "Options-income quant workflow for vertical credit spreads: entry verdicts, management, stops and rolls."
+    }
+  ]
+}
