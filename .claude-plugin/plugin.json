@@ -2,7 +2,7 @@
   "name": "spread-desk",
   "displayName": "Spread Desk: Credit Spread Manager",
   "description": "Options-income quant workflow for vertical credit spreads (bull put, bear call, iron condor): entry verdicts, position management, stop rules and loss-minimising rolls, using Interactive Brokers and TradingView data.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": {
     "name": "Aditya Trivedi",
     "url": "https://github.com/Trivedi-classic"

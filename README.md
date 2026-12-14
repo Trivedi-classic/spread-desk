@@ -2,7 +2,13 @@
 
 Spread Desk turns Claude into an options-income quant for vertical credit spreads — bull put spreads, bear call spreads and iron condors — on SPX or any optionable ticker. Each run produces one dated verdict backed by live market data: which spread to sell (or to wait), how an open spread is doing, whether a stop has been hit, and which roll minimises the expected total loss.
 
-> **Not financial advice.** Spread Desk produces model-based analysis to support your own decisions. It never places, changes or cancels orders. Options trading involves substantial risk, and a credit spread can lose much more than the credit received.
+> **Educational use only. Not financial advice.**
+>
+> Spread Desk is provided for educational and informational purposes only. It produces model-based analysis, not personalised financial, investment, tax or legal advice, and nothing it outputs is a recommendation or solicitation to buy or sell any security or option. It never places, changes or cancels orders: every trading decision is yours alone.
+>
+> Options trading involves substantial risk, and a credit spread can lose much more than the credit received. Market data may be delayed, incomplete or wrong, and models can be wrong. **Consult a licensed financial advisor before making any investment decision.**
+>
+> **No liability.** The author and contributors accept no obligation or liability for any loss, damage or decision arising from the use of this plugin or its outputs. You use it entirely at your own risk. The software is provided "as is", without warranty of any kind, as also stated in the MIT `LICENSE`.
 
 ## What it does
 
